@@ -1,0 +1,12 @@
+# Profil de départ à faible empreinte mémoire; ajuster seulement après validation des données.
+model: yolov8n-seg.pt
+epochs: 20
+imgsz: 416
+batch: 2
+device: cpu
+workers: 0
+seed: 42
+cache: false
+optimizer: auto
+confidence: 0.25
+iou: 0.45

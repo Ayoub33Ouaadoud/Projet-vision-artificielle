@@ -1,0 +1,10 @@
+# Dépendances IA séparées du backend pour garder l'installation API légère.
+torch>=2.4
+torchvision>=0.19
+ultralytics>=8.3,<9.0
+opencv-python-headless>=4.10
+numpy>=1.26
+Pillow>=10.0
+PyYAML>=6.0
+pandas>=2.2
+matplotlib>=3.9

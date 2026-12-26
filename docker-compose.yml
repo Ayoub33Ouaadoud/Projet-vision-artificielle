@@ -1,0 +1,27 @@
+services:
+	backend:
+		build:
+			context: .
+			dockerfile: backend/Dockerfile
+		env_file:
+			- .env
+		environment:
+			AUTOINSPECT_STORAGE: /service/storage
+			MODEL_WEIGHTS: /service/models/best.pt
+			FRONTEND_ORIGIN: http://localhost:5173
+		ports:
+			- "8000:8000"
+		volumes:
+			- ./storage:/service/storage
+			- ./models:/service/models:ro
+		restart: unless-stopped
+
+	frontend:
+		build:
+			context: .
+			dockerfile: frontend/Dockerfile
+		depends_on:
+			- backend
+		ports:
+			- "5173:80"
+		restart: unless-stopped

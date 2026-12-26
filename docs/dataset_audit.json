@@ -1,0 +1,44 @@
+{
+  "dataset_root": "datasets/raw/car_damage_yolo_seg_ready",
+  "declared_dataset_path": "/content/car_damage_data/yolo_seg_dataset",
+  "class_names": [
+    "scratch",
+    "dent",
+    "crack_glass",
+    "lamp_broken"
+  ],
+  "annotation_type": "YOLO segmentation par polygones",
+  "images": 120,
+  "valid_images": 120,
+  "labels": 120,
+  "missing_labels": [],
+  "orphan_labels": [],
+  "image_errors": [],
+  "invalid_labels": [],
+  "empty_labels": [],
+  "class_counts": {
+    "scratch": 69,
+    "crack_glass": 59,
+    "lamp_broken": 58,
+    "dent": 52
+  },
+  "objects_per_image": {
+    "1": 41,
+    "3": 39,
+    "2": 40
+  },
+  "image_dimensions": {
+    "640x640": 120
+  },
+  "source_splits": {
+    "train": 96,
+    "val": 24
+  },
+  "exact_duplicates": [],
+  "token_counts": {
+    "25": 238
+  },
+  "label_formats": {
+    "yolo_segmentation_polygon": 238
+  }
+}

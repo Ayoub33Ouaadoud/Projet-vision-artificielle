@@ -1,0 +1,44 @@
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+
+# Python environments, caches and test artifacts
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Source datasets, prepared copies, model runs and checkpoints
+datasets/raw/**
+datasets/processed/**
+!datasets/raw/.gitkeep
+!datasets/processed/.gitkeep
+runs/
+models/**/*.pt
+models/**/*.onnx
+*.pt
+*.pth
+*.onnx
+
+# Local uploaded media and generated reports
+storage/uploads/**
+storage/annotated/**
+storage/reports/**
+storage/anonymized/**
+!storage/uploads/.gitkeep
+!storage/annotated/.gitkeep
+!storage/reports/.gitkeep
+!storage/anonymized/.gitkeep
+*.sqlite3
+*.db
+
+# Frontend dependencies/build output and OS/editor files
+frontend/node_modules/
+frontend/dist/
+.DS_Store
+Thumbs.db
+.vscode/

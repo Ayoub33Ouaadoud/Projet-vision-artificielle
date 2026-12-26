@@ -1,0 +1,71 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam defaultFontName Arial
+class Vehicle {
+  +id: int
+  +vehicle_uid: str
+  +make: str?
+  +model: str?
+  +registration: str?
+}
+class Inspection {
+  +id: int
+  +reference: str
+  +inspection_type: check-in | check-out
+  +inspected_at: datetime
+  +status: str
+  +human_validation_status: str
+}
+class Media {
+  +id: int
+  +stored_name: str
+  +media_type: image | video
+  +angle: str?
+  +analysis_status: str
+}
+class Damage {
+  +id: int
+  +predicted_class: str
+  +corrected_class: str?
+  +predicted_severity: str
+  +corrected_severity: str?
+  +confidence: float
+  +mask_json: JSON?
+  +model_payload: JSON?
+}
+class DamageMatch {
+  +id: int
+  +match_status: str
+  +confidence: float?
+  +human_review_required: bool
+}
+class RepairOperation {
+  +id: int
+  +operation_key: str
+  +name: str
+  +source: str
+}
+class RepairEstimate {
+  +id: int
+  +batch_ref: str
+  +cost_min: float
+  +cost_max: float
+  +currency: str
+  +assumptions_json: JSON
+}
+class Report {
+  +id: int
+  +report_type: str
+  +stored_name: str
+}
+Vehicle "1" -- "0..*" Inspection
+Inspection "1" -- "0..*" Media
+Media "1" -- "0..*" Damage
+Inspection "1" -- "0..*" RepairEstimate
+RepairOperation "0..1" -- "0..*" RepairEstimate
+Inspection "1" -- "0..*" Report
+Damage "0..1" <-- "0..*" DamageMatch : before
+Damage "0..1" <-- "0..*" DamageMatch : after
+@enduml

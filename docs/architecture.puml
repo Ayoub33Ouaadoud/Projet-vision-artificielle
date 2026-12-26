@@ -1,0 +1,22 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam componentStyle rectangle
+skinparam defaultFontName Arial
+actor "Agent / Expert" as User
+component "React + TypeScript\nVite · interface FR" as UI
+component "FastAPI\nAPI REST + Swagger" as API
+database "SQLite\nSQLAlchemy" as DB
+component "Services métier\ncomparaison · gravité\ntarifs · rapports · VLM" as Services
+component "Inference locale\nYOLOv8-seg facultatif" as Model
+folder "Stockage local\nuploads · annotated · reports" as Storage
+cloud "VLM externe\nopt-in uniquement" as VLM
+User --> UI
+UI --> API : REST / JSON / multipart
+API --> DB
+API --> Services
+API --> Model : poids chargés au démarrage
+API --> Storage
+Services --> Storage
+Services ..> VLM : texte explicite / image anonymisée autorisée
+@enduml

@@ -1,0 +1,67 @@
+{
+  "catalog_name": "AutoInspect AI — catalogue de démonstration",
+  "source": "demo_catalog",
+  "fictional_demo_prices": true,
+  "base_currency": "MAD",
+  "currency_multipliers": {
+    "MAD": 1.0
+  },
+  "operations": [
+    {
+      "key": "scratch_polish",
+      "category": "scratch",
+      "name": "Polissage local (hypothèse)",
+      "part": "pièce à confirmer",
+      "min": 250,
+      "max": 600,
+      "max_area_ratio": 0.01,
+      "assumptions": ["Surface relative faible", "Peinture non traversée; à confirmer par un expert"]
+    },
+    {
+      "key": "scratch_retouch",
+      "category": "scratch",
+      "name": "Retouche peinture (hypothèse)",
+      "part": "pièce à confirmer",
+      "min": 500,
+      "max": 1500,
+      "assumptions": ["Profondeur non mesurable sur photo", "État du vernis à vérifier"]
+    },
+    {
+      "key": "dent_repair",
+      "category": "dent",
+      "name": "Débosselage (hypothèse)",
+      "part": "panneau à confirmer",
+      "min": 600,
+      "max": 1800,
+      "assumptions": ["Accès par l’arrière et état de peinture à confirmer"]
+    },
+    {
+      "key": "glass_repair",
+      "category": "crack_glass",
+      "name": "Réparation de vitrage (hypothèse)",
+      "part": "vitrage à confirmer",
+      "min": 800,
+      "max": 2500,
+      "max_area_ratio": 0.04,
+      "assumptions": ["Réparabilité, position et longueur à confirmer en atelier"]
+    },
+    {
+      "key": "glass_replace",
+      "category": "crack_glass",
+      "name": "Remplacement de vitrage (hypothèse)",
+      "part": "vitrage à confirmer",
+      "min": 2500,
+      "max": 7000,
+      "assumptions": ["Remplacement à confirmer par expertise; pièce et capteurs non identifiés automatiquement"]
+    },
+    {
+      "key": "lamp_replace",
+      "category": "lamp_broken",
+      "name": "Remplacement de feu (hypothèse)",
+      "part": "feu à confirmer",
+      "min": 1200,
+      "max": 4000,
+      "assumptions": ["Référence du véhicule et état du câblage à vérifier"]
+    }
+  ]
+}
