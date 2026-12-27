@@ -21,7 +21,7 @@ vi.mock('./services/api', () => ({
   },
 }));
 
-afterEach(() => { cleanup(); window.sessionStorage.clear(); });
+afterEach(() => { cleanup(); window.sessionStorage.clear(); window.localStorage.clear(); delete document.documentElement.dataset.theme; });
 
 const emptyDashboard = {
   vehicles: 0,
@@ -99,5 +99,70 @@ describe('Application shell and navigation', () => {
     await user.click(screen.getByRole('button', { name: 'Créer un compte' }));
     expect(screen.getByRole('heading', { name: 'Créer votre compte' })).toBeInTheDocument();
     expect(screen.getByText('Nom complet')).toBeInTheDocument();
+  });
+
+  it('toggles password visibility in login and registration modes', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    const passwordInput = await screen.findByLabelText('Mot de passe');
+    expect(passwordInput).toHaveAttribute('type', 'password');
+
+    await user.click(screen.getByRole('button', { name: 'Afficher le mot de passe' }));
+    expect(passwordInput).toHaveAttribute('type', 'text');
+
+    await user.click(screen.getByRole('button', { name: 'Masquer le mot de passe' }));
+    expect(passwordInput).toHaveAttribute('type', 'password');
+
+    await user.click(screen.getByRole('button', { name: 'Créer un compte' }));
+    const registerPassword = screen.getByLabelText('Mot de passe');
+    expect(registerPassword).toHaveAttribute('type', 'password');
+    await user.click(screen.getByRole('button', { name: 'Afficher le mot de passe' }));
+    expect(registerPassword).toHaveAttribute('type', 'text');
+  });
+
+  it('keeps login and registration fields separate and redirects to login after signup', async () => {
+    vi.mocked(api.register).mockResolvedValue({
+      access_token: 'new-token',
+      expires_in: 86400,
+      user: { id: 2, email: 'nouveau@autoinspect.test', full_name: 'Nouveau Agent', role: 'agent' },
+    });
+    const user = userEvent.setup();
+    render(<App />);
+
+    await user.type(await screen.findByLabelText('Adresse e-mail'), 'login@autoinspect.test');
+    await user.type(screen.getByLabelText('Mot de passe'), 'loginpass');
+
+    await user.click(screen.getByRole('button', { name: 'Créer un compte' }));
+    expect(screen.getByLabelText('Adresse e-mail')).toHaveValue('');
+    expect(screen.getByLabelText('Mot de passe')).toHaveValue('');
+
+    await user.type(screen.getByLabelText('Nom complet'), 'Nouveau Agent');
+    await user.type(screen.getByLabelText('Adresse e-mail'), 'nouveau@autoinspect.test');
+    await user.type(screen.getByLabelText('Mot de passe'), 'Password123!');
+    await user.click(screen.getByRole('button', { name: 'Créer le compte →' }));
+
+    expect(await screen.findByRole('heading', { name: 'Accéder à l’espace' })).toBeInTheDocument();
+    expect(screen.getByText(/Compte créé avec succès/i)).toBeInTheDocument();
+    expect(screen.getByLabelText('Adresse e-mail')).toHaveValue('');
+    expect(screen.getByLabelText('Mot de passe')).toHaveValue('');
+    expect(window.sessionStorage.getItem('autoinspect.authToken')).toBeNull();
+  });
+
+  it('removes the Accès button and toggles light/dark theme', async () => {
+    mockInitialApi();
+    const user = userEvent.setup();
+    render(<App />);
+
+    expect(await screen.findByRole('heading', { name: /bonjour, équipe inspection/i })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Accès' })).not.toBeInTheDocument();
+    expect(document.documentElement.dataset.theme).toBe('light');
+
+    await user.click(screen.getByRole('button', { name: 'Activer le mode sombre' }));
+    expect(document.documentElement.dataset.theme).toBe('dark');
+    expect(window.localStorage.getItem('autoinspect.theme')).toBe('dark');
+
+    await user.click(screen.getByRole('button', { name: 'Activer le mode clair' }));
+    expect(document.documentElement.dataset.theme).toBe('light');
+    expect(window.localStorage.getItem('autoinspect.theme')).toBe('light');
   });
 });

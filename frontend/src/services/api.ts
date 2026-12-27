@@ -1,6 +1,9 @@
 import type { Dashboard, DamageAnalysis, Estimate, Health, Inspection, InspectionKind, Vehicle } from '../types/api';
 
-const API_BASE = import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000';
+const configuredApiBase = import.meta.env.VITE_API_URL;
+const API_BASE = configuredApiBase === undefined
+  ? 'http://127.0.0.1:8000'
+  : configuredApiBase.replace(/\/$/, '');
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   const headers = new Headers(init?.headers);

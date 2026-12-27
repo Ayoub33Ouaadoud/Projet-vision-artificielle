@@ -1,27 +1,54 @@
 services:
-	backend:
-		build:
-			context: .
-			dockerfile: backend/Dockerfile
-		env_file:
-			- .env
-		environment:
-			AUTOINSPECT_STORAGE: /service/storage
-			MODEL_WEIGHTS: /service/models/best.pt
-			FRONTEND_ORIGIN: http://localhost:5173
-		ports:
-			- "8000:8000"
-		volumes:
-			- ./storage:/service/storage
-			- ./models:/service/models:ro
-		restart: unless-stopped
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
 
-	frontend:
-		build:
-			context: .
-			dockerfile: frontend/Dockerfile
-		depends_on:
-			- backend
-		ports:
-			- "5173:80"
-		restart: unless-stopped
+    env_file:
+      - .env
+
+    environment:
+      AUTOINSPECT_STORAGE: /service/storage
+      MODEL_WEIGHTS: /service/models/best.pt
+      FRONTEND_ORIGIN: http://localhost:5173
+
+    ports:
+      - "8000:8000"
+
+    volumes:
+      - ./storage:/service/storage
+      - ./models:/service/models:ro
+
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=5)"
+      interval: 10s
+      timeout: 8s
+      retries: 10
+      start_period: 90s
+
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+
+    depends_on:
+      backend:
+        condition: service_healthy
+
+    ports:
+      - "5173:80"
+
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q --spider http://127.0.0.1/ || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+    restart: unless-stopped

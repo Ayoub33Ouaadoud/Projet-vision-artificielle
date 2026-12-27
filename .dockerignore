@@ -1,0 +1,34 @@
+# Local secrets and environment files
+.env
+.env.*
+!.env.example
+
+# Python environments and generated artifacts
+.venv/
+venv/
+**/__pycache__/
+**/.pytest_cache/
+**/.mypy_cache/
+**/.ruff_cache/
+
+# Node dependencies and build output
+**/node_modules/
+**/dist/
+
+# Source data, training outputs, and model weights are not needed at build time
+datasets/
+ai_engine/runs/
+ai_engine/notebooks/
+ai_engine/scripts/
+ai_engine/tests/
+ai_engine/configs/
+models/
+*.pt
+*.pth
+*.onnx
+yolov8n-seg.pt
+storage/
+
+# Version control and editor metadata
+.git/
+.vscode/
